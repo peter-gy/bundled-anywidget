@@ -22,12 +22,28 @@ dev = ["watchfiles", "jupyterlab"]
 
 [tool.hatch.build]
 only-packages = true
-artifacts = ["src/bundled_anywidget/static/*"]
+artifacts = ["src/bundled_anywidget/static/**"]
+
+[tool.hatch.build.targets.sdist.force-include]
+"js/anywidget-bundle/runtime.ts" = "js/anywidget-bundle/runtime.ts"
+"js/anywidget-bundle/vite.ts" = "js/anywidget-bundle/vite.ts"
+"js/anywidget-bundle/virtual.d.ts" = "js/anywidget-bundle/virtual.d.ts"
+"js/css.d.ts" = "js/css.d.ts"
+"js/widget.css" = "js/widget.css"
+"js/widget.tsx" = "js/widget.tsx"
+"js/widget/index.ts" = "js/widget/index.ts"
+"package.json" = "package.json"
+"pnpm-lock.yaml" = "pnpm-lock.yaml"
+"pnpm-workspace.yaml" = "pnpm-workspace.yaml"
+"vite.config.ts" = "vite.config.ts"
 
 [tool.hatch.build.hooks.jupyter-builder]
 build-function = "hatch_jupyter_builder.npm_builder"
-ensured-targets = ["src/bundled_anywidget/static/widget.js"]
-skip-if-exists = ["src/bundled_anywidget/static/widget.js"]
+ensured-targets = [
+	"src/bundled_anywidget/static/widget.js",
+	"src/bundled_anywidget/static/widget.css",
+	"src/bundled_anywidget/static/chunks/widget-app.js",
+]
 dependencies = ["hatch-jupyter-builder>=0.5.0"]
 
 [tool.hatch.build.hooks.jupyter-builder.build-kwargs]
